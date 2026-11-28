@@ -1,4 +1,7 @@
-# Prueba Funcional: Business Partners (SAP Business One)
+# Prueba Funcional: Business Partners
+---
+closes #216
+---
 
 ## Descripción del Módulo: Business Partners (Socios de Negocio)
 Los **Business Partners** representan a las entidades externas con las que la empresa mantiene relaciones comerciales y financieras: **Clientes** (Customer), **Proveedores** (Supplier) y **Prospectos/Leads** (Lead). Su Dato Maestro centraliza información clave para la operación diaria: datos generales, condiciones de pago, moneda, límites de crédito, direcciones de facturación/entrega y cuentas contables asociadas.
