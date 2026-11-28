@@ -99,3 +99,39 @@ closes #216
   - **FA-01 (Documentos o Saldos Abiertos Pendientes):** Si existen operaciones abiertas que impiden la baja, el sistema avisa para atenderlas o cerrarlas antes de inactivar.
 - **Postcondiciones:**
   - Socio marcado como inactivo en `OCRD`, sin posibilidad de nuevas operaciones y conservando su historial intacto.
+
+```mermaid
+flowchart TD
+    Vendedor([Ejecutivo de Ventas / Comprador])
+    Agente([Agente Inteligente])
+    Finanzas([Finanzas / Crédito y Cobranza])
+    AdminDM([Administrador Datos Maestros / TI])
+
+    subgraph Sistema ["Módulo Socios de Negocio — SAP Business One"]
+        UC1((CU-01: Alta de Socio de Negocio))
+        UC2((CU-02: Modificar Límite de Crédito))
+        UC3((CU-03: Bloquear / Desbloquear Socio))
+        UC4((CU-04: Actualizar Direcciones y Bancos))
+        UC5((CU-05: Inactivar Socio Baja Lógica))
+
+        SUB1((SUB-01: Extraer Datos y Validar Duplicidad))
+        SUB2((SUB-02: Aprobar Condiciones Financieras))
+    end
+
+    Vendedor --> UC1
+    Vendedor --> UC4
+    Finanzas --> UC2
+    Finanzas --> UC3
+    Finanzas --> SUB2
+    AdminDM --> UC1
+    AdminDM --> UC3
+    AdminDM --> UC4
+    AdminDM --> UC5
+
+    SUB1 -.->|include| UC1
+    SUB1 -.->|include| UC4
+
+    SUB2 -.->|extend: Si aplica crédito| UC1
+    SUB2 -.->|extend| UC2
+
+    Agente --> SUB1
