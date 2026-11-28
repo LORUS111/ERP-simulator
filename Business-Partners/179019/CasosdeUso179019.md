@@ -1,5 +1,6 @@
 # Casos de Uso — Business Partners
-
+---
+closes #216
 ---
 
 ## CU-01: Alta de Socio de Negocio (Cliente / Proveedor) con Asistencia de Agente Inteligente y Validación de Duplicidad
